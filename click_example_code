@@ -1,0 +1,33 @@
+#include <Mouse.h>
+const int pin_click = A0;
+const int pin_left = A1;
+const int pin_right = A2;
+const int pin_up = A3;
+const int pin_down A4;
+const int pin_initialize = A5;
+const float v_ref = 5.0;
+const float adc_steps = 1023.0;
+//const float threshold = //ASSIGN VALUE;
+
+const unsigned long sample_interval = 2000;   // microseconds (500 Hz)
+unsigned long last_sample_time;
+
+void setup() {
+  Serial.begin(115200);
+  last_sample_time = micros();
+  //Mouse.begin();
+}
+
+void loop() {
+  if (micros() - last_sample_time >= sample_interval) {
+    last_sample_time += sample_interval;
+
+    int pin_click_value = analogRead(pin_click);
+    if (pin_click_value >= threshold) {
+       Mouse.click();
+    }
+
+    Serial.println(pin_click_value); 
+  }
+
+}
